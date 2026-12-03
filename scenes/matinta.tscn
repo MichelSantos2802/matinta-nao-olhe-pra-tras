@@ -1,0 +1,587 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/matinta.gd" id="1_matinta"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.48
+height = 2.05
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_detect"]
+radius = 16.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_CloakMoss"]
+albedo_color = Color(0.0667, 0.0902, 0.0745, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat_FeathersDark"]
+albedo_color = Color(0.047, 0.0706, 0.0588, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Mat_FeathersTip"]
+albedo_color = Color(0.118, 0.157, 0.129, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_Bone"]
+albedo_color = Color(0.851, 0.8157, 0.7216, 1)
+roughness = 0.82
+
+[sub_resource type="StandardMaterial3D" id="Mat_SkinPale"]
+albedo_color = Color(0.549, 0.5882, 0.5373, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_HairWhite"]
+albedo_color = Color(0.78, 0.81, 0.78, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_Beak"]
+albedo_color = Color(0.24, 0.205, 0.145, 1)
+roughness = 0.76
+
+[sub_resource type="StandardMaterial3D" id="Mat_EyeGlow"]
+albedo_color = Color(1, 0.45, 0.14, 1)
+emission_enabled = true
+emission = Color(1, 0.28, 0.08, 1)
+emission_energy_multiplier = 3.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_BirdFeet"]
+albedo_color = Color(0.4784, 0.4392, 0.2824, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_Claws"]
+albedo_color = Color(0.055, 0.05, 0.045, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_StaffWood"]
+albedo_color = Color(0.145, 0.105, 0.075, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_Crow"]
+albedo_color = Color(0.04, 0.048, 0.055, 1)
+roughness = 0.72
+
+[sub_resource type="CylinderMesh" id="Mesh_Thigh"]
+top_radius = 0.09
+bottom_radius = 0.065
+height = 0.46
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_Shin"]
+top_radius = 0.055
+bottom_radius = 0.042
+height = 0.48
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="Mesh_FootBase"]
+size = Vector3(0.13, 0.055, 0.17)
+
+[sub_resource type="CylinderMesh" id="Mesh_Claw"]
+top_radius = 0.004
+bottom_radius = 0.022
+height = 0.15
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_LowerCloak"]
+top_radius = 0.26
+bottom_radius = 0.52
+height = 0.86
+radial_segments = 12
+
+[sub_resource type="PrismMesh" id="Mesh_TailFeather"]
+size = Vector3(0.36, 0.72, 0.09)
+
+[sub_resource type="CapsuleMesh" id="Mesh_SpineBody"]
+radius = 0.27
+height = 0.96
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_Hunch"]
+radius = 0.28
+height = 0.48
+radial_segments = 10
+rings = 6
+
+[sub_resource type="PrismMesh" id="Mesh_ShoulderSpike"]
+size = Vector3(0.28, 0.44, 0.16)
+
+[sub_resource type="CylinderMesh" id="Mesh_FeatherTuft"]
+top_radius = 0.008
+bottom_radius = 0.095
+height = 0.42
+radial_segments = 7
+
+[sub_resource type="TorusMesh" id="Mesh_NecklaceRing"]
+inner_radius = 0.16
+outer_radius = 0.21
+rings = 14
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_BoneBead"]
+top_radius = 0.018
+bottom_radius = 0.012
+height = 0.11
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_HoodCone"]
+top_radius = 0.012
+bottom_radius = 0.27
+height = 0.62
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="Mesh_HoodBrim"]
+top_radius = 0.22
+bottom_radius = 0.25
+height = 0.34
+radial_segments = 12
+
+[sub_resource type="SphereMesh" id="Mesh_Face"]
+radius = 0.165
+height = 0.37
+radial_segments = 12
+rings = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_Beak"]
+top_radius = 0.006
+bottom_radius = 0.048
+height = 0.22
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_HairStrand"]
+top_radius = 0.022
+bottom_radius = 0.008
+height = 0.34
+radial_segments = 6
+
+[sub_resource type="SphereMesh" id="Mesh_Eye"]
+radius = 0.024
+height = 0.048
+radial_segments = 8
+rings = 6
+
+[sub_resource type="BoxMesh" id="Mesh_WingArm"]
+size = Vector3(0.11, 0.56, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_WingForearm"]
+size = Vector3(0.08, 0.62, 0.26)
+
+[sub_resource type="PrismMesh" id="Mesh_WingFeatherLong"]
+size = Vector3(0.18, 0.88, 0.055)
+
+[sub_resource type="PrismMesh" id="Mesh_WingFeatherMed"]
+size = Vector3(0.16, 0.68, 0.05)
+
+[sub_resource type="CylinderMesh" id="Mesh_StaffMain"]
+top_radius = 0.028
+bottom_radius = 0.036
+height = 1.65
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_StaffCrook"]
+top_radius = 0.024
+bottom_radius = 0.032
+height = 0.56
+radial_segments = 8
+
+[sub_resource type="TorusMesh" id="Mesh_Dreamcatcher"]
+inner_radius = 0.085
+outer_radius = 0.115
+rings = 14
+ring_segments = 6
+
+[sub_resource type="PrismMesh" id="Mesh_SmallFeather"]
+size = Vector3(0.05, 0.18, 0.015)
+
+[sub_resource type="SphereMesh" id="Mesh_CrowBody"]
+radius = 0.075
+height = 0.19
+radial_segments = 8
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_CrowHead"]
+radius = 0.045
+height = 0.09
+radial_segments = 8
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_CrowBeak"]
+top_radius = 0.003
+bottom_radius = 0.016
+height = 0.065
+radial_segments = 6
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_smoke"]
+emission_shape = 1
+emission_sphere_radius = 0.55
+direction = Vector3(0, 1, 0)
+spread = 65.0
+initial_velocity_min = 0.7
+initial_velocity_max = 1.9
+gravity = Vector3(0, 0.4, 0)
+scale_min = 0.6
+scale_max = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_Smoke"]
+transparency = 1
+albedo_color = Color(0.09, 0.13, 0.11, 0.65)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="Mesh_SmokePuff"]
+material = SubResource("Mat_Smoke")
+radius = 0.28
+height = 0.56
+radial_segments = 8
+rings = 5
+
+[node name="Matinta" type="CharacterBody3D"]
+script = ExtResource("1_matinta")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="DetectionArea" type="Area3D" parent="."]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+shape = SubResource("SphereShape3D_detect")
+
+[node name="ModelRoot" type="Node3D" parent="."]
+
+[node name="LeftLegPivot" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22, 0.78, 0.06)
+
+[node name="Thigh" type="MeshInstance3D" parent="ModelRoot/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, -0.18, -0.11)
+mesh = SubResource("Mesh_Thigh")
+surface_material_override/0 = SubResource("Mat_CloakMoss")
+
+[node name="Shin" type="MeshInstance3D" parent="ModelRoot/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, -0.422618, 0, 0.422618, 0.906308, 0, -0.54, -0.11)
+mesh = SubResource("Mesh_Shin")
+surface_material_override/0 = SubResource("Mat_BirdFeet")
+
+[node name="FootBase" type="MeshInstance3D" parent="ModelRoot/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, -0.06)
+mesh = SubResource("Mesh_FootBase")
+surface_material_override/0 = SubResource("Mat_BirdFeet")
+
+[node name="ClawCenter" type="MeshInstance3D" parent="ModelRoot/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.087156, 0.996195, 0, -0.996195, -0.087156, 0, -0.755, -0.18)
+mesh = SubResource("Mesh_Claw")
+surface_material_override/0 = SubResource("Mat_Claws")
+
+[node name="ClawLeft" type="MeshInstance3D" parent="ModelRoot/LeftLegPivot"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.029809, 0.081902, 0.996195, 0.340719, -0.936117, 0.087156, -0.055, -0.755, -0.165)
+mesh = SubResource("Mesh_Claw")
+surface_material_override/0 = SubResource("Mat_Claws")
+
+[node name="ClawRight" type="MeshInstance3D" parent="ModelRoot/LeftLegPivot"]
+transform = Transform3D(0.939693, -0.34202, 0, 0.029809, 0.081902, 0.996195, -0.340719, -0.936117, 0.087156, 0.055, -0.755, -0.165)
+mesh = SubResource("Mesh_Claw")
+surface_material_override/0 = SubResource("Mat_Claws")
+
+[node name="RightLegPivot" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.78, 0.06)
+
+[node name="Thigh" type="MeshInstance3D" parent="ModelRoot/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, -0.18, -0.11)
+mesh = SubResource("Mesh_Thigh")
+surface_material_override/0 = SubResource("Mat_CloakMoss")
+
+[node name="Shin" type="MeshInstance3D" parent="ModelRoot/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, -0.422618, 0, 0.422618, 0.906308, 0, -0.54, -0.11)
+mesh = SubResource("Mesh_Shin")
+surface_material_override/0 = SubResource("Mat_BirdFeet")
+
+[node name="FootBase" type="MeshInstance3D" parent="ModelRoot/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, -0.06)
+mesh = SubResource("Mesh_FootBase")
+surface_material_override/0 = SubResource("Mat_BirdFeet")
+
+[node name="ClawCenter" type="MeshInstance3D" parent="ModelRoot/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.087156, 0.996195, 0, -0.996195, -0.087156, 0, -0.755, -0.18)
+mesh = SubResource("Mesh_Claw")
+surface_material_override/0 = SubResource("Mat_Claws")
+
+[node name="ClawLeft" type="MeshInstance3D" parent="ModelRoot/RightLegPivot"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.029809, 0.081902, 0.996195, 0.340719, -0.936117, 0.087156, -0.055, -0.755, -0.165)
+mesh = SubResource("Mesh_Claw")
+surface_material_override/0 = SubResource("Mat_Claws")
+
+[node name="ClawRight" type="MeshInstance3D" parent="ModelRoot/RightLegPivot"]
+transform = Transform3D(0.939693, -0.34202, 0, 0.029809, 0.081902, 0.996195, -0.340719, -0.936117, 0.087156, 0.055, -0.755, -0.165)
+mesh = SubResource("Mesh_Claw")
+surface_material_override/0 = SubResource("Mat_Claws")
+
+[node name="TorsoPivot" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0.08)
+
+[node name="LowerCloak" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, -0.18, 0.14)
+mesh = SubResource("Mesh_LowerCloak")
+surface_material_override/0 = SubResource("Mat_CloakMoss")
+
+[node name="BackTailFeatherCenter" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, -0.573576, 0, 0.573576, 0.819152, 0, -0.25, 0.44)
+mesh = SubResource("Mesh_TailFeather")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="BackTailFeatherLeft" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.939693, -0.34202, 0, 0.280166, 0.769751, -0.573576, 0.196175, 0.538986, 0.819152, -0.22, -0.22, 0.38)
+mesh = SubResource("Mesh_TailFeather")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="BackTailFeatherRight" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.280166, 0.769751, -0.573576, -0.196175, 0.538986, 0.819152, 0.22, -0.22, 0.38)
+mesh = SubResource("Mesh_TailFeather")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="SpineBody" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 0.42, -0.14)
+mesh = SubResource("Mesh_SpineBody")
+surface_material_override/0 = SubResource("Mat_CloakMoss")
+
+[node name="HunchBack" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0.04)
+mesh = SubResource("Mesh_Hunch")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="ShoulderSpikeLeft1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, -0.34, 0.82, -0.06)
+mesh = SubResource("Mesh_ShoulderSpike")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="ShoulderSpikeLeft2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, -0.44, 0.72, 0.08)
+mesh = SubResource("Mesh_FeatherTuft")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="ShoulderSpikeRight1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, 0.34, 0.82, -0.06)
+mesh = SubResource("Mesh_ShoulderSpike")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="ShoulderSpikeRight2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0.44, 0.72, 0.08)
+mesh = SubResource("Mesh_FeatherTuft")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="BackMantleTuft" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0.9, 0.2)
+mesh = SubResource("Mesh_FeatherTuft")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="BoneNecklaceRing" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0.72, -0.28)
+mesh = SubResource("Mesh_NecklaceRing")
+surface_material_override/0 = SubResource("Mat_Bone")
+
+[node name="BoneTooth1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0.58, -0.44)
+mesh = SubResource("Mesh_BoneBead")
+surface_material_override/0 = SubResource("Mat_Bone")
+
+[node name="BoneTooth2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, -0.09, 0.61, -0.42)
+mesh = SubResource("Mesh_BoneBead")
+surface_material_override/0 = SubResource("Mat_Bone")
+
+[node name="BoneTooth3" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0.09, 0.61, -0.42)
+mesh = SubResource("Mesh_BoneBead")
+surface_material_override/0 = SubResource("Mat_Bone")
+
+[node name="BoneTooth4" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0, 0, 1, -0.17, 0.66, -0.37)
+mesh = SubResource("Mesh_BoneBead")
+surface_material_override/0 = SubResource("Mat_Bone")
+
+[node name="BoneTooth5" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0, 1, 0.17, 0.66, -0.37)
+mesh = SubResource("Mesh_BoneBead")
+surface_material_override/0 = SubResource("Mat_Bone")
+
+[node name="HeadPivot" type="Node3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, -0.34)
+
+[node name="HoodBrim" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 0, 0.08, -0.02)
+mesh = SubResource("Mesh_HoodBrim")
+surface_material_override/0 = SubResource("Mat_CloakMoss")
+
+[node name="HoodCone" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0.24, 0.22)
+mesh = SubResource("Mesh_HoodCone")
+surface_material_override/0 = SubResource("Mat_CloakMoss")
+
+[node name="FaceMesh" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.05)
+mesh = SubResource("Mesh_Face")
+surface_material_override/0 = SubResource("Mat_SkinPale")
+
+[node name="BeakNose" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.374607, 0.927184, 0, -0.927184, -0.374607, 0, -0.01, -0.23)
+mesh = SubResource("Mesh_Beak")
+surface_material_override/0 = SubResource("Mat_Beak")
+
+[node name="HairLeft1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, -0.15, -0.06, -0.08)
+mesh = SubResource("Mesh_HairStrand")
+surface_material_override/0 = SubResource("Mat_HairWhite")
+
+[node name="HairLeft2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0, 1, -0.12, -0.1, -0.12)
+mesh = SubResource("Mesh_HairStrand")
+surface_material_override/0 = SubResource("Mat_HairWhite")
+
+[node name="HairRight1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0.15, -0.06, -0.08)
+mesh = SubResource("Mesh_HairStrand")
+surface_material_override/0 = SubResource("Mat_HairWhite")
+
+[node name="HairRight2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(0.939693, -0.34202, 0, 0.34202, 0.939693, 0, 0, 0, 1, 0.12, -0.1, -0.12)
+mesh = SubResource("Mesh_HairStrand")
+surface_material_override/0 = SubResource("Mat_HairWhite")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.062, 0.055, -0.19)
+mesh = SubResource("Mesh_Eye")
+surface_material_override/0 = SubResource("Mat_EyeGlow")
+
+[node name="EyeRight" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.062, 0.055, -0.19)
+mesh = SubResource("Mesh_Eye")
+surface_material_override/0 = SubResource("Mat_EyeGlow")
+
+[node name="EyeLight" type="OmniLight3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.28)
+light_color = Color(1, 0.32, 0.1, 1)
+light_energy = 0.4
+omni_range = 2.8
+omni_attenuation = 1.6
+
+[node name="LeftWingPivot" type="Node3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.72, -0.1)
+
+[node name="UpperArm" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftWingPivot"]
+transform = Transform3D(0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0, 0, 1, -0.14, -0.22, -0.06)
+mesh = SubResource("Mesh_WingArm")
+surface_material_override/0 = SubResource("Mat_CloakMoss")
+
+[node name="ForearmCloak" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftWingPivot"]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, -0.36, -0.52, -0.12)
+mesh = SubResource("Mesh_WingForearm")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="WingFeather1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftWingPivot"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, -0.48, -0.78, -0.02)
+mesh = SubResource("Mesh_WingFeatherLong")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="WingFeather2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftWingPivot"]
+transform = Transform3D(0.939693, -0.34202, 0, 0.34202, 0.939693, 0, 0, 0, 1, -0.32, -0.82, 0.08)
+mesh = SubResource("Mesh_WingFeatherLong")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="WingFeather3" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftWingPivot"]
+transform = Transform3D(0.984808, -0.173648, 0, 0.173648, 0.984808, 0, 0, 0, 1, -0.18, -0.74, 0.16)
+mesh = SubResource("Mesh_WingFeatherMed")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="WingFeather4" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftWingPivot"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, -0.62, -0.66, -0.1)
+mesh = SubResource("Mesh_WingFeatherMed")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="RightWingPivot" type="Node3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.72, -0.1)
+
+[node name="UpperArm" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot"]
+transform = Transform3D(0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0, 1, 0.14, -0.22, -0.08)
+mesh = SubResource("Mesh_WingArm")
+surface_material_override/0 = SubResource("Mat_CloakMoss")
+
+[node name="ForearmCloak" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot"]
+transform = Transform3D(0.866025, -0.5, 0, 0.5, 0.866025, 0, 0, 0, 1, 0.32, -0.5, -0.18)
+mesh = SubResource("Mesh_WingForearm")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="WingFeather1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot"]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, 0.46, -0.78, -0.02)
+mesh = SubResource("Mesh_WingFeatherLong")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="WingFeather2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0, 1, 0.32, -0.82, 0.08)
+mesh = SubResource("Mesh_WingFeatherLong")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="WingFeather3" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot"]
+transform = Transform3D(0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 0, 0, 1, 0.18, -0.74, 0.16)
+mesh = SubResource("Mesh_WingFeatherMed")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="WingFeather4" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0.6, -0.66, -0.1)
+mesh = SubResource("Mesh_WingFeatherMed")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="StaffPivot" type="Node3D" parent="ModelRoot/TorsoPivot/RightWingPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, -0.45, -0.34)
+
+[node name="StaffMain" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot/StaffPivot"]
+transform = Transform3D(0.994522, -0.104528, 0, 0.104528, 0.994522, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("Mesh_StaffMain")
+surface_material_override/0 = SubResource("Mat_StaffWood")
+
+[node name="StaffCrook" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot/StaffPivot"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0, 1, 0.02, 0.8, -0.02)
+mesh = SubResource("Mesh_StaffCrook")
+surface_material_override/0 = SubResource("Mat_StaffWood")
+
+[node name="DreamcatcherHoop" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot/StaffPivot"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.14, 0.74, -0.04)
+mesh = SubResource("Mesh_Dreamcatcher")
+surface_material_override/0 = SubResource("Mat_Bone")
+
+[node name="DreamcatcherFeather1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot/StaffPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.54, -0.04)
+mesh = SubResource("Mesh_SmallFeather")
+surface_material_override/0 = SubResource("Mat_FeathersTip")
+
+[node name="DreamcatcherFeather2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot/StaffPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0.56, -0.04)
+mesh = SubResource("Mesh_SmallFeather")
+surface_material_override/0 = SubResource("Mat_FeathersDark")
+
+[node name="CrowBody" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot/StaffPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, 0.5, 0, -0.5, 0.866025, -0.04, 1.12, -0.03)
+mesh = SubResource("Mesh_CrowBody")
+surface_material_override/0 = SubResource("Mat_Crow")
+
+[node name="CrowHead" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot/StaffPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 1.2, -0.09)
+mesh = SubResource("Mesh_CrowHead")
+surface_material_override/0 = SubResource("Mat_Crow")
+
+[node name="CrowBeak" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot/StaffPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.173648, 0.984808, 0, -0.984808, -0.173648, -0.04, 1.19, -0.15)
+mesh = SubResource("Mesh_CrowBeak")
+surface_material_override/0 = SubResource("Mat_Beak")
+
+[node name="CrowTail" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightWingPivot/StaffPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.642788, -0.766044, 0, 0.766044, 0.642788, -0.04, 1.07, 0.08)
+mesh = SubResource("Mesh_SmallFeather")
+surface_material_override/0 = SubResource("Mat_Crow")
+
+[node name="SmokeParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+emitting = false
+amount = 42
+lifetime = 1.6
+one_shot = true
+explosiveness = 0.78
+visibility_aabb = AABB(-4, -2, -4, 8, 6, 8)
+process_material = SubResource("ParticleProcessMaterial_smoke")
+draw_pass_1 = SubResource("Mesh_SmokePuff")

@@ -1,0 +1,522 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Shader" path="res://shaders/cinematic_grade.gdshader" id="2_grade_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cinematic_grade"]
+shader = ExtResource("2_grade_shader")
+shader_parameter/grain_intensity = 0.025
+shader_parameter/vignette_radius = 0.35
+shader_parameter/vignette_softness = 0.42
+shader_parameter/vignette_opacity = 0.48
+shader_parameter/vignette_color = Color(0.01, 0.018, 0.024, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_bg"]
+bg_color = Color(0.025, 0.04, 0.055, 0.48)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_objective_bg"]
+bg_color = Color(0.025, 0.04, 0.055, 0.48)
+border_width_left = 2
+border_color = Color(0.7216, 0.1451, 0.1451, 0.9)
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_bg"]
+bg_color = Color(0.05, 0.07, 0.09, 0.6)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.7216, 0.1451, 0.1451, 0.92)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sanity_fill"]
+bg_color = Color(0.56, 0.68, 0.86, 0.8)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamina_fill"]
+bg_color = Color(0.56, 0.74, 0.52, 0.8)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_battery_fill"]
+bg_color = Color(0.94, 0.8, 0.42, 0.82)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_diary_bg"]
+bg_color = Color(0.08, 0.07, 0.055, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.42, 0.34, 0.22, 0.85)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_btn"]
+bg_color = Color(0.14, 0.04, 0.04, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7216, 0.1451, 0.1451, 0.92)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_action_btn_hover"]
+bg_color = Color(0.5, 0.08, 0.08, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.35, 0.32, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CinematicGrade" type="ColorRect" parent="RootControl"]
+material = SubResource("ShaderMaterial_cinematic_grade")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="DamageFlash" type="TextureRect" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BlinkOverlay" type="ColorRect" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ObjectivePanel" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+offset_left = 22.0
+offset_top = 20.0
+offset_right = 430.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_objective_bg")
+
+[node name="ObjectiveMargin" type="MarginContainer" parent="RootControl/ObjectivePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="ObjectiveVBox" type="VBoxContainer" parent="RootControl/ObjectivePanel/ObjectiveMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="ObjectiveTitle" type="Label" parent="RootControl/ObjectivePanel/ObjectiveMargin/ObjectiveVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.86, 0.42, 0.38, 0.9)
+theme_override_font_sizes/font_size = 10
+text = "OBJETIVO ATUAL"
+
+[node name="ObjectiveLabel" type="Label" parent="RootControl/ObjectivePanel/ObjectiveMargin/ObjectiveVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.91, 0.86, 0.94)
+theme_override_font_sizes/font_size = 13
+text = "Explore a vila e encontre as 3 páginas do diário da vó (0/3)"
+autowrap_mode = 3
+
+[node name="ConfusionLabel" type="Label" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 50.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.96, 0.84, 0.92)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 14
+text = "DESORIENTADO · CONTROLES INVERTIDOS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CrosshairCenter" type="CenterContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrosshairDot" type="Panel" parent="RootControl/CrosshairCenter"]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="InteractPrompt" type="Label" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = 18.0
+offset_right = 220.0
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.84, 0.94)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusPanel" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = -188.0
+offset_right = 266.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_bg")
+
+[node name="StatusMargin" type="MarginContainer" parent="RootControl/StatusPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/StatusPanel/StatusMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="HpLabel" type="Label" parent="RootControl/StatusPanel/StatusMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.68, 0.68, 0.85)
+theme_override_font_sizes/font_size = 10
+text = "VIDA (HP)"
+
+[node name="HpBar" type="ProgressBar" parent="RootControl/StatusPanel/StatusMargin/VBox"]
+custom_minimum_size = Vector2(0, 7)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+value = 100.0
+show_percentage = false
+
+[node name="SanityLabel" type="Label" parent="RootControl/StatusPanel/StatusMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.82, 0.9, 0.78)
+theme_override_font_sizes/font_size = 10
+text = "SANIDADE"
+
+[node name="SanityBar" type="ProgressBar" parent="RootControl/StatusPanel/StatusMargin/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_sanity_fill")
+value = 100.0
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="RootControl/StatusPanel/StatusMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8, 0.84, 0.8, 0.78)
+theme_override_font_sizes/font_size = 10
+text = "STAMINA"
+
+[node name="StaminaBar" type="ProgressBar" parent="RootControl/StatusPanel/StatusMargin/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_stamina_fill")
+value = 100.0
+show_percentage = false
+
+[node name="BatteryLabel" type="Label" parent="RootControl/StatusPanel/StatusMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.88, 0.84, 0.72, 0.78)
+theme_override_font_sizes/font_size = 10
+text = "BATERIA [F] · OFF"
+
+[node name="BatteryBar" type="ProgressBar" parent="RootControl/StatusPanel/StatusMargin/VBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bar_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_battery_fill")
+value = 100.0
+show_percentage = false
+
+[node name="InventoryLabel" type="Label" parent="RootControl/StatusPanel/StatusMargin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.82, 0.88, 0.84, 0.8)
+theme_override_font_sizes/font_size = 10
+text = "BOLSO: vazio"
+autowrap_mode = 3
+
+[node name="ThoughtLabel" type="Label" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 282.0
+offset_top = -96.0
+offset_right = -282.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.87, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.92)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="DiaryCenter" type="CenterContainer" parent="RootControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="DiaryPanel" type="PanelContainer" parent="RootControl/DiaryCenter"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_diary_bg")
+
+[node name="DiaryMargin" type="MarginContainer" parent="RootControl/DiaryCenter/DiaryPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 20
+
+[node name="DiaryVBox" type="VBoxContainer" parent="RootControl/DiaryCenter/DiaryPanel/DiaryMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="DiaryTitle" type="Label" parent="RootControl/DiaryCenter/DiaryPanel/DiaryMargin/DiaryVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.94, 0.84, 0.64, 1)
+theme_override_font_sizes/font_size = 20
+text = "Diário da Avó"
+horizontal_alignment = 1
+
+[node name="DiaryBody" type="Label" parent="RootControl/DiaryCenter/DiaryPanel/DiaryMargin/DiaryVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.92, 0.89, 0.82, 0.96)
+theme_override_font_sizes/font_size = 15
+autowrap_mode = 3
+
+[node name="DiaryHint" type="Label" parent="RootControl/DiaryCenter/DiaryPanel/DiaryMargin/DiaryVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.68, 0.58, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "[E] ou [ESC] Fechar página"
+horizontal_alignment = 1
+
+[node name="GameOverOverlay" type="ColorRect" parent="RootControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.01, 0.01, 0.88)
+
+[node name="GameOverCenter" type="CenterContainer" parent="RootControl/GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverVBox" type="VBoxContainer" parent="RootControl/GameOverOverlay/GameOverCenter"]
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="GameOverTitle" type="Label" parent="RootControl/GameOverOverlay/GameOverCenter/GameOverVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.16, 0.16, 1)
+theme_override_font_sizes/font_size = 36
+text = "VOCÊ NÃO SOBREVIVEU À NOITE"
+horizontal_alignment = 1
+
+[node name="GameOverReason" type="Label" parent="RootControl/GameOverOverlay/GameOverCenter/GameOverVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.86, 0.82, 0.9)
+theme_override_font_sizes/font_size = 16
+text = "A floresta reivindicou mais uma alma."
+horizontal_alignment = 1
+
+[node name="ButtonsHBox" type="HBoxContainer" parent="RootControl/GameOverOverlay/GameOverCenter/GameOverVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="BtnRetry" type="Button" parent="RootControl/GameOverOverlay/GameOverCenter/GameOverVBox/ButtonsHBox"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.88, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action_btn_hover")
+text = "TENTAR NOVAMENTE"
+
+[node name="BtnGameOverMenu" type="Button" parent="RootControl/GameOverOverlay/GameOverCenter/GameOverVBox/ButtonsHBox"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.88, 0.84, 0.9)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action_btn_hover")
+text = "MENU PRINCIPAL"
+
+[node name="EndingBlackout" type="ColorRect" parent="RootControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="EndingCenter" type="CenterContainer" parent="RootControl/EndingBlackout"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndingVBox" type="VBoxContainer" parent="RootControl/EndingBlackout/EndingCenter"]
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="EndingTitle" type="Label" parent="RootControl/EndingBlackout/EndingCenter/EndingVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.93, 0.95, 1)
+theme_override_font_sizes/font_size = 34
+text = "MATINTA: Não Olhe Pra Trás — FIM"
+horizontal_alignment = 1
+
+[node name="EndingSub" type="Label" parent="RootControl/EndingBlackout/EndingCenter/EndingVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.16, 0.16, 0.95)
+theme_override_font_sizes/font_size = 16
+text = "\"A Matinta nunca morre... ela só troca de corpo.\""
+horizontal_alignment = 1
+
+[node name="BtnBackMenu" type="Button" parent="RootControl/EndingBlackout/EndingCenter/EndingVBox"]
+custom_minimum_size = Vector2(280, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.95, 0.92, 0.88, 1)
+theme_override_colors/font_hover_color = Color(1, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_action_btn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_action_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_action_btn_hover")
+text = "VOLTAR AO MENU PRINCIPAL"
+
+[node name="StingerAudio" type="AudioStreamPlayer" parent="."]
+volume_db = -1.0

@@ -1,0 +1,1717 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/world_environment.gd" id="2_env"]
+[ext_resource type="Script" path="res://scripts/forest_generator.gd" id="3_forest"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="5_hud"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="6_interactable"]
+[ext_resource type="Script" path="res://scripts/door_interactable.gd" id="7_door"]
+[ext_resource type="Script" path="res://scripts/collectible_item.gd" id="8_collectible"]
+[ext_resource type="Script" path="res://scripts/ambient_radio.gd" id="9_radio"]
+[ext_resource type="PackedScene" path="res://scenes/matinta.tscn" id="10_matinta"]
+[ext_resource type="PackedScene" path="res://scenes/vulto.tscn" id="11_vulto"]
+[ext_resource type="PackedScene" path="res://scenes/assombracao.tscn" id="12_assombracao"]
+[ext_resource type="Script" path="res://scripts/game_manager.gd" id="13_gamemanager"]
+[ext_resource type="Script" path="res://scripts/chapel_altar.gd" id="14_altar"]
+[ext_resource type="Script" path="res://scripts/village_detail_builder.gd" id="15_village_details"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_night"]
+sky_top_color = Color(0.014, 0.038, 0.056, 1)
+sky_horizon_color = Color(0.0314, 0.0863, 0.1098, 1)
+sky_curve = 0.16
+ground_bottom_color = Color(0.012, 0.026, 0.036, 1)
+ground_horizon_color = Color(0.026, 0.068, 0.088, 1)
+sun_angle_max = 18.0
+sun_curve = 0.07
+energy_multiplier = 0.5
+
+[sub_resource type="Sky" id="Sky_night"]
+sky_material = SubResource("ProceduralSkyMaterial_night")
+
+[sub_resource type="Environment" id="Environment_night"]
+background_mode = 2
+sky = SubResource("Sky_night")
+ambient_light_source = 3
+ambient_light_color = Color(0.1, 0.22, 0.28, 1)
+ambient_light_sky_contribution = 0.22
+ambient_light_energy = 0.25
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_exposure = 1.12
+tonemap_white = 5.5
+ssr_enabled = false
+ssao_enabled = true
+ssao_radius = 1.0
+ssao_intensity = 1.8
+ssao_power = 1.5
+ssil_enabled = false
+sdfgi_enabled = false
+glow_enabled = true
+glow_levels/1 = 0.0
+glow_levels/2 = 1.0
+glow_levels/3 = 1.0
+glow_levels/4 = 0.25
+glow_intensity = 0.55
+glow_strength = 0.85
+glow_bloom = 0.15
+glow_hdr_threshold = 1.05
+fog_enabled = true
+fog_mode = 0
+fog_light_color = Color(0.022, 0.062, 0.084, 1)
+fog_light_energy = 0.45
+fog_sun_scatter = 0.22
+fog_density = 0.009
+fog_aerial_perspective = 0.0
+fog_sky_affect = 0.45
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.032
+volumetric_fog_albedo = Color(0.06, 0.14, 0.18, 1)
+volumetric_fog_emission = Color(0.006, 0.016, 0.022, 1)
+volumetric_fog_emission_energy = 0.18
+volumetric_fog_anisotropy = 0.72
+volumetric_fog_length = 48.0
+volumetric_fog_detail_spread = 3.0
+volumetric_fog_sky_affect = 0.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(220, 1, 220)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(220, 220)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground_base"]
+albedo_color = Color(0.09, 0.105, 0.088, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_wall"]
+albedo_color = Color(0.32, 0.23, 0.165, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood_dark"]
+albedo_color = Color(0.195, 0.135, 0.092, 1)
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor_wood"]
+albedo_color = Color(0.24, 0.17, 0.115, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_masonry"]
+albedo_color = Color(0.45, 0.43, 0.38, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_masonry_ochre"]
+albedo_color = Color(0.46, 0.34, 0.24, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roof"]
+albedo_color = Color(0.3, 0.16, 0.115, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_window_dark"]
+albedo_color = Color(0.04, 0.06, 0.08, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scratch"]
+albedo_color = Color(0.06, 0.012, 0.01, 1)
+roughness = 0.98
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lantern_glow"]
+albedo_color = Color(1, 0.74, 0.36, 1)
+emission_enabled = true
+emission = Color(1, 0.62, 0.22, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fabric"]
+albedo_color = Color(0.42, 0.36, 0.3, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_paper"]
+albedo_color = Color(0.82, 0.76, 0.62, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_radio"]
+albedo_color = Color(0.18, 0.14, 0.11, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tobacco"]
+albedo_color = Color(0.28, 0.18, 0.09, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bottle"]
+albedo_color = Color(0.26, 0.52, 0.28, 0.85)
+roughness = 0.22
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_battery"]
+albedo_color = Color(0.72, 0.56, 0.14, 1)
+metallic = 0.5
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rosary"]
+albedo_color = Color(0.76, 0.68, 0.45, 1)
+metallic = 0.35
+roughness = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door_panel"]
+size = Vector3(1.24, 2.22, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_small_item"]
+size = Vector3(0.42, 0.35, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lantern_interact"]
+size = Vector3(0.45, 0.55, 0.45)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lantern_base"]
+top_radius = 0.09
+bottom_radius = 0.11
+height = 0.08
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lantern_glass"]
+top_radius = 0.065
+bottom_radius = 0.078
+height = 0.24
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bottle"]
+top_radius = 0.045
+bottom_radius = 0.06
+height = 0.28
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_battery"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.1
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rusty_key"]
+albedo_color = Color(0.46, 0.24, 0.12, 1)
+metallic = 0.65
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_candle"]
+albedo_color = Color(0.84, 0.79, 0.66, 1)
+roughness = 0.82
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_candle"]
+top_radius = 0.032
+bottom_radius = 0.036
+height = 0.22
+radial_segments = 8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_altar"]
+size = Vector3(2.2, 1.1, 1.0)
+
+[sub_resource type="PrismMesh" id="PrismMesh_gable_6m"]
+size = Vector3(6.0, 1.25, 0.22)
+
+[sub_resource type="PrismMesh" id="PrismMesh_gable_56m"]
+size = Vector3(5.6, 1.2, 0.22)
+
+[sub_resource type="PrismMesh" id="PrismMesh_gable_52m"]
+size = Vector3(5.2, 1.15, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shutter"]
+albedo_color = Color(0.14, 0.24, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_streetlamp_bulb"]
+albedo_color = Color(0.92, 0.94, 0.76, 1)
+emission_enabled = true
+emission = Color(0.85, 0.88, 0.65, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_streetlamp_bulb"]
+radius = 0.075
+height = 0.15
+radial_segments = 8
+rings = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chapel_crack"]
+albedo_color = Color(1, 0.42, 0.16, 1)
+emission_enabled = true
+emission = Color(0.95, 0.28, 0.1, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_chapel_crack"]
+size = Vector3(1.22, 0.035, 0.04)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_night")
+script = ExtResource("2_env")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.303949, 0.48642, 0, 0.848048, 0.529919, -0.573576, -0.434084, 0.69468, 0, 28, -40)
+light_color = Color(0.42, 0.72, 0.88, 1)
+light_energy = 0.65
+light_volumetric_fog_energy = 1.4
+shadow_enabled = true
+shadow_blur = 2.2
+directional_shadow_mode = 2
+directional_shadow_max_distance = 75.0
+
+[node name="StoryLighting" type="Node3D" parent="."]
+
+[node name="ForestTrailRimLight" type="SpotLight3D" parent="StoryLighting"]
+transform = Transform3D(-1, 0, 0, 0, 0.965926, 0.258819, 0, 0.258819, -0.965926, -2.2, 6.2, -55)
+light_color = Color(0.38, 0.74, 0.92, 1)
+light_energy = 1.15
+light_volumetric_fog_energy = 1.35
+shadow_enabled = false
+spot_range = 38.0
+spot_attenuation = 1.1
+spot_angle = 52.0
+spot_angle_attenuation = 1.5
+
+[node name="VillageStreetLamp" type="SpotLight3D" parent="StoryLighting"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.32, 5.18, 5.8)
+light_color = Color(0.85, 0.88, 0.65, 1)
+light_energy = 1.6
+light_volumetric_fog_energy = 1.65
+shadow_enabled = false
+spot_range = 14.0
+spot_attenuation = 1.2
+spot_angle = 44.0
+spot_angle_attenuation = 1.4
+
+[node name="StreetLampBulbGlow" type="MeshInstance3D" parent="StoryLighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.32, 5.25, 5.8)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_streetlamp_bulb")
+surface_material_override/0 = SubResource("StandardMaterial3D_streetlamp_bulb")
+
+[node name="StreetLampBuzzAudio" type="AudioStreamPlayer3D" parent="StoryLighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.32, 5.15, 5.8)
+volume_db = -14.0
+unit_size = 3.5
+max_distance = 22.0
+
+[node name="IgarapeBotoGlow" type="OmniLight3D" parent="StoryLighting"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, 0.85, -14.2)
+light_color = Color(0.88, 0.3, 0.68, 1)
+light_energy = 0.75
+light_volumetric_fog_energy = 1.15
+shadow_enabled = false
+omni_range = 11.5
+omni_attenuation = 1.35
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_ground")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("StandardMaterial3D_ground_base")
+
+[node name="Village" type="Node3D" parent="."]
+
+[node name="House_Grandma" type="Node3D" parent="Village"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+
+[node name="Floor" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+size = Vector3(6, 0.024, 5)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchFloor" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -3.15)
+size = Vector3(6, 0.02, 1.3)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="WallBack" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.5)
+use_collision = true
+size = Vector3(6, 3, 0.22)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallLeft" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 1.5, 0)
+use_collision = true
+size = Vector3(0.22, 3, 5)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallRight" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 1.5, 0)
+use_collision = true
+size = Vector3(0.22, 3, 5)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallFrontLeft" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.825, 1.5, -2.5)
+use_collision = true
+size = Vector3(2.35, 3, 0.22)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallFrontRight" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.825, 1.5, -2.5)
+use_collision = true
+size = Vector3(2.35, 3, 0.22)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallFrontHeader" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.625, -2.5)
+use_collision = true
+size = Vector3(1.3, 0.75, 0.22)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="FrontDoor" type="StaticBody3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0, -2.5)
+script = ExtResource("7_door")
+starts_open = true
+open_angle_deg = -84.0
+door_label = "porta da Casa da Avó"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Grandma/FrontDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+shape = SubResource("BoxShape3D_door_panel")
+
+[node name="DoorMesh" type="CSGBox3D" parent="Village/House_Grandma/FrontDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+size = Vector3(1.24, 2.22, 0.08)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="Ceiling" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.07, 0)
+use_collision = true
+size = Vector3(6.2, 0.14, 5.4)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="GableFront" type="MeshInstance3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.68, -2.5)
+mesh = SubResource("PrismMesh_gable_6m")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="GableBack" type="MeshInstance3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.68, 2.5)
+mesh = SubResource("PrismMesh_gable_6m")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="RoofLeftSlope" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(0.920505, -0.390731, 0, 0.390731, 0.920505, 0, 0, 0, 1, -1.78, 3.64, -0.55)
+use_collision = true
+size = Vector3(4.0, 0.16, 7.3)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="RoofRightSlope" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(0.920505, 0.390731, 0, -0.390731, 0.920505, 0, 0, 0, 1, 1.78, 3.64, -0.55)
+use_collision = true
+size = Vector3(4.0, 0.16, 7.3)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="DoorFrameLeft" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 1.14, -2.52)
+size = Vector3(0.09, 2.32, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameRight" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 1.14, -2.52)
+size = Vector3(0.09, 2.32, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameTop" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.31, -2.52)
+size = Vector3(1.46, 0.1, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="FrontWindowLeft" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.55, -2.63)
+size = Vector3(0.92, 0.92, 0.06)
+material = SubResource("StandardMaterial3D_window_dark")
+
+[node name="WindowFrameLeft" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.07, -2.66)
+size = Vector3(1.06, 0.08, 0.12)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ShutterLeft1" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -2.46, 1.55, -2.68)
+size = Vector3(0.36, 0.94, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="ShutterLeft2" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -1.24, 1.55, -2.68)
+size = Vector3(0.36, 0.94, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="FrontWindowRight" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.55, -2.63)
+size = Vector3(0.92, 0.92, 0.06)
+material = SubResource("StandardMaterial3D_window_dark")
+
+[node name="WindowFrameRight" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 1.07, -2.66)
+size = Vector3(1.06, 0.08, 0.12)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ShutterRight1" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 1.24, 1.55, -2.68)
+size = Vector3(0.36, 0.94, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="ShutterRight2" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 2.46, 1.55, -2.68)
+size = Vector3(0.36, 0.94, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="PorchPostLeft" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 1.5, -3.65)
+use_collision = true
+size = Vector3(0.16, 3, 0.16)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchPostRight" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 1.5, -3.65)
+use_collision = true
+size = Vector3(0.16, 3, 0.16)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchBeam" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.92, -3.65)
+size = Vector3(5.8, 0.14, 0.16)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchRailLeft" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.92, -3.65)
+use_collision = true
+size = Vector3(1.85, 0.1, 0.1)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchRailRight" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.92, -3.65)
+use_collision = true
+size = Vector3(1.85, 0.1, 0.1)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchStep" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -3.95)
+size = Vector3(1.8, 0.06, 0.5)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="Table" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 0.42, 0.15)
+use_collision = true
+size = Vector3(1.3, 0.84, 0.95)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="BedFrame" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0.24, 1.35)
+use_collision = true
+size = Vector3(1.9, 0.48, 1.15)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="BedMattress" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0.54, 1.35)
+size = Vector3(1.82, 0.16, 1.08)
+material = SubResource("StandardMaterial3D_fabric")
+
+[node name="BedPillow" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.38, 0.67, 1.35)
+size = Vector3(0.36, 0.12, 0.65)
+material = SubResource("StandardMaterial3D_paper")
+
+[node name="RadioStand" type="CSGBox3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0.36, -0.85)
+use_collision = true
+size = Vector3(0.75, 0.72, 0.65)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="OldRadio" type="StaticBody3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0.72, -0.85)
+script = ExtResource("9_radio")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Grandma/OldRadio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="RadioMesh" type="CSGBox3D" parent="Village/House_Grandma/OldRadio"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+size = Vector3(0.36, 0.24, 0.2)
+material = SubResource("StandardMaterial3D_radio")
+
+[node name="LanternInteractable" type="StaticBody3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.84, -0.05)
+script = ExtResource("6_interactable")
+prompt_text = "Examinar lamparina"
+thought_on_interact = "O vidro ainda tá quente... A vó não pode ter ido longe."
+thought_duration = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Grandma/LanternInteractable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("BoxShape3D_lantern_interact")
+
+[node name="LanternBase" type="MeshInstance3D" parent="Village/House_Grandma/LanternInteractable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("CylinderMesh_lantern_base")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="LanternGlass" type="MeshInstance3D" parent="Village/House_Grandma/LanternInteractable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("CylinderMesh_lantern_glass")
+surface_material_override/0 = SubResource("StandardMaterial3D_lantern_glow")
+
+[node name="LanternLight" type="OmniLight3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.2, -0.05)
+light_color = Color(1, 0.52, 0.16, 1)
+light_energy = 2.8
+light_volumetric_fog_energy = 0.85
+shadow_enabled = true
+omni_range = 9.5
+omni_attenuation = 1.25
+
+[node name="PorchWarmSpill" type="OmniLight3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -2.95)
+light_color = Color(1, 0.52, 0.16, 1)
+light_energy = 0.72
+light_volumetric_fog_energy = 0.65
+shadow_enabled = false
+omni_range = 6.2
+omni_attenuation = 1.5
+
+[node name="DiaryPage1" type="StaticBody3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.32, 0.85, 0.28)
+script = ExtResource("8_collectible")
+item_id = "Diario_1"
+display_name = "Diário da Avó (Página 1)"
+action_verb = "Ler"
+thought_on_collect = "Preciso achar fumo e cachaça aqui na vila antes de me embrenhar na trilha..."
+thought_duration = 5.5
+remove_after_collect = false
+diary_title = "Diário da Avó — Página 1"
+diary_content = "São Miguel do Baixo, noite de lua cheia.\n\nCaio, faz três semanas que eu ouço aquele assobio fino rasgando a noite inteira em volta da casa. Fiuuuu...\nA Matinta voltou pra cobrar dívida antiga. Se o assobio parecer longe, ela tá colada em você; só um maço de fumo acalma aquela velha.\n\nNão confia no silêncio. Procura minhas outras páginas pela vila antes de tentar entrar na mata."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Grandma/DiaryPage1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="BookMesh" type="CSGBox3D" parent="Village/House_Grandma/DiaryPage1"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 0, 0.02, 0)
+size = Vector3(0.32, 0.035, 0.24)
+material = SubResource("StandardMaterial3D_paper")
+
+[node name="RosaryItem" type="StaticBody3D" parent="Village/House_Grandma"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.64, 1.2)
+script = ExtResource("8_collectible")
+item_id = "Terço"
+display_name = "Terço da Avó"
+action_verb = "Pegar"
+thought_on_collect = "O terço da vó... Segurar ele me acalma um pouco."
+sanity_restore_amount = 15.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Grandma/RosaryItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="CrossVert" type="CSGBox3D" parent="Village/House_Grandma/RosaryItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+size = Vector3(0.035, 0.025, 0.18)
+material = SubResource("StandardMaterial3D_rosary")
+
+[node name="CrossHoriz" type="CSGBox3D" parent="Village/House_Grandma/RosaryItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.03)
+size = Vector3(0.11, 0.025, 0.035)
+material = SubResource("StandardMaterial3D_rosary")
+
+[node name="House_Scratched" type="Node3D" parent="Village"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -10.5, 0, -2)
+
+[node name="Floor" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+size = Vector3(5.6, 0.024, 4.8)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="WallBack" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.4)
+use_collision = true
+size = Vector3(5.6, 3, 0.22)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallLeft" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 1.5, 0)
+use_collision = true
+size = Vector3(0.22, 3, 4.8)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallRight" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 1.5, 0)
+use_collision = true
+size = Vector3(0.22, 3, 4.8)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallFrontLeft" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.725, 1.5, -2.4)
+use_collision = true
+size = Vector3(2.15, 3, 0.22)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallFrontRight" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.725, 1.5, -2.4)
+use_collision = true
+size = Vector3(2.15, 3, 0.22)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WallFrontHeader" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.625, -2.4)
+use_collision = true
+size = Vector3(1.3, 0.75, 0.22)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="WindowRight" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.55, -2.53)
+size = Vector3(0.95, 0.95, 0.06)
+material = SubResource("StandardMaterial3D_window_dark")
+
+[node name="FrontDoor" type="StaticBody3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0, -2.4)
+script = ExtResource("7_door")
+initial_angle_deg = -32.0
+open_angle_deg = -88.0
+door_label = "porta arranhada"
+first_open_thought = "Esses arranhões fundos na porta... Que bicho fez isso?"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Scratched/FrontDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+shape = SubResource("BoxShape3D_door_panel")
+
+[node name="DoorMesh" type="CSGBox3D" parent="Village/House_Scratched/FrontDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+size = Vector3(1.24, 2.22, 0.08)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ScratchMark1" type="CSGBox3D" parent="Village/House_Scratched/FrontDoor"]
+transform = Transform3D(0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0, 1, 0.4, 1.38, -0.055)
+size = Vector3(0.03, 0.78, 0.025)
+material = SubResource("StandardMaterial3D_scratch")
+
+[node name="ScratchMark2" type="CSGBox3D" parent="Village/House_Scratched/FrontDoor"]
+transform = Transform3D(0.891007, -0.45399, 0, 0.45399, 0.891007, 0, 0, 0, 1, 0.54, 1.32, -0.055)
+size = Vector3(0.032, 0.92, 0.025)
+material = SubResource("StandardMaterial3D_scratch")
+
+[node name="ScratchMark3" type="CSGBox3D" parent="Village/House_Scratched/FrontDoor"]
+transform = Transform3D(0.898794, -0.438371, 0, 0.438371, 0.898794, 0, 0, 0, 1, 0.68, 1.25, -0.055)
+size = Vector3(0.032, 0.88, 0.025)
+material = SubResource("StandardMaterial3D_scratch")
+
+[node name="ScratchMark4" type="CSGBox3D" parent="Village/House_Scratched/FrontDoor"]
+transform = Transform3D(0.920505, -0.390731, 0, 0.390731, 0.920505, 0, 0, 0, 1, 0.81, 1.2, -0.055)
+size = Vector3(0.028, 0.72, 0.025)
+material = SubResource("StandardMaterial3D_scratch")
+
+[node name="ScratchMark5" type="CSGBox3D" parent="Village/House_Scratched/FrontDoor"]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, 0.64, 0.78, -0.055)
+size = Vector3(0.028, 0.56, 0.025)
+material = SubResource("StandardMaterial3D_scratch")
+
+[node name="Ceiling" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.07, 0)
+use_collision = true
+size = Vector3(5.8, 0.14, 5.1)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="GableFront" type="MeshInstance3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, -2.4)
+mesh = SubResource("PrismMesh_gable_56m")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="GableBack" type="MeshInstance3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, 2.4)
+mesh = SubResource("PrismMesh_gable_56m")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="RoofLeftSlope" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(0.920505, -0.390731, 0, 0.390731, 0.920505, 0, 0, 0, 1, -1.68, 3.62, -0.5)
+use_collision = true
+size = Vector3(3.8, 0.16, 6.8)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="RoofRightSlope" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(0.920505, 0.390731, 0, -0.390731, 0.920505, 0, 0, 0, 1, 1.68, 3.62, -0.5)
+use_collision = true
+size = Vector3(3.8, 0.16, 6.8)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="PorchDeck" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -3.05)
+size = Vector3(5.6, 0.03, 1.25)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchStep" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -3.85)
+size = Vector3(1.6, 0.06, 0.45)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchPostLeft" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.5, -3.55)
+use_collision = true
+size = Vector3(0.15, 3, 0.15)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchPostRight" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.5, -3.55)
+use_collision = true
+size = Vector3(0.15, 3, 0.15)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchBeam" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.92, -3.55)
+size = Vector3(5.5, 0.14, 0.15)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameLeft" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 1.14, -2.42)
+size = Vector3(0.09, 2.32, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameRight" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 1.14, -2.42)
+size = Vector3(0.09, 2.32, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameTop" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.31, -2.42)
+size = Vector3(1.46, 0.1, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ShutterR1" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 1.05, 1.55, -2.58)
+size = Vector3(0.34, 0.96, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="ShutterR2" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 2.25, 1.55, -2.58)
+size = Vector3(0.34, 0.96, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="Workbench" type="CSGBox3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.44, 1.7)
+use_collision = true
+size = Vector3(2.2, 0.88, 0.78)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="TobaccoItem" type="StaticBody3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.88, 1.65)
+script = ExtResource("8_collectible")
+item_id = "Fumo"
+display_name = "Maço de Fumo"
+action_verb = "Pegar"
+thought_on_collect = "Fumo de rolo forte! Se a Matinta vier atrás de mim, aperto [E] pra entregar isso."
+thought_duration = 5.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Scratched/TobaccoItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="TobaccoMesh" type="CSGBox3D" parent="Village/House_Scratched/TobaccoItem"]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 0, 0.06, 0)
+size = Vector3(0.24, 0.11, 0.15)
+material = SubResource("StandardMaterial3D_tobacco")
+
+[node name="DiaryPage3" type="StaticBody3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.88, 1.65)
+script = ExtResource("8_collectible")
+item_id = "Diario_3"
+display_name = "Página 3 do Diário"
+action_verb = "Ler"
+thought_on_collect = "O ritual pra quebrar o pacto fica no altar da Capela Abandonada! Preciso levar essa chave enferrujada."
+thought_duration = 6.0
+remove_after_collect = false
+diary_title = "Diário da Avó — Página 3 (O Ritual da Capela)"
+diary_content = "O tempo tá acabando antes da meia-noite.\n\nEscondi a Chave Enferrujada da Capela aqui junto com o último maço de fumo antes dela arranhar essa porta.\nSe você achar as três páginas, pega a chave, segue a trilha até o fundo da floresta e quebra o pacto no Altar de Madeira da Capela Abandonada.\n\nCuidado com o Vulto na mata (leva cachaça da venda) e com a Visagem na trilha — nunca desvie a lanterna dela!"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Scratched/DiaryPage3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="PaperMesh" type="CSGBox3D" parent="Village/House_Scratched/DiaryPage3"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 0, 0.02, 0)
+size = Vector3(0.32, 0.02, 0.24)
+material = SubResource("StandardMaterial3D_paper")
+
+[node name="ChapelKeyItem" type="StaticBody3D" parent="Village/House_Scratched"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.88, 1.65)
+script = ExtResource("8_collectible")
+item_id = "Chave_Capela"
+display_name = "Chave Enferrujada da Capela"
+action_verb = "Pegar"
+thought_on_collect = "A Chave Enferrujada da Capela Abandonada! Agora só preciso ter lido as 3 páginas e seguir pro fim da trilha."
+thought_duration = 5.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Scratched/ChapelKeyItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="KeyShaft" type="CSGBox3D" parent="Village/House_Scratched/ChapelKeyItem"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0.02, 0)
+size = Vector3(0.22, 0.025, 0.03)
+material = SubResource("StandardMaterial3D_rusty_key")
+
+[node name="KeyBow" type="CSGBox3D" parent="Village/House_Scratched/ChapelKeyItem"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -0.1, 0.02, -0.05)
+size = Vector3(0.08, 0.028, 0.08)
+material = SubResource("StandardMaterial3D_rusty_key")
+
+[node name="House_Venda" type="Node3D" parent="Village"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.5, 0, -1.5)
+
+[node name="Floor" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+size = Vector3(6, 0.024, 5)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="WallBack" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 2.5)
+use_collision = true
+size = Vector3(6, 3.1, 0.22)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallLeft" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 1.55, 0)
+use_collision = true
+size = Vector3(0.22, 3.1, 5)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallRight" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 1.55, 0)
+use_collision = true
+size = Vector3(0.22, 3.1, 5)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallFrontLeft" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.825, 1.55, -2.5)
+use_collision = true
+size = Vector3(2.35, 3.1, 0.22)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallFrontRight" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.825, 1.55, -2.5)
+use_collision = true
+size = Vector3(2.35, 3.1, 0.22)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallFrontHeader" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.675, -2.5)
+use_collision = true
+size = Vector3(1.3, 0.85, 0.22)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WindowLeft" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.6, -2.63)
+size = Vector3(1.1, 0.95, 0.06)
+material = SubResource("StandardMaterial3D_window_dark")
+
+[node name="FrontDoor" type="StaticBody3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0, -2.5)
+script = ExtResource("7_door")
+open_angle_deg = -88.0
+door_label = "porta da Venda"
+first_open_thought = "A venda tá abandonada às pressas... deve ter sobrado alguma coisa no balcão."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Venda/FrontDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+shape = SubResource("BoxShape3D_door_panel")
+
+[node name="DoorMesh" type="CSGBox3D" parent="Village/House_Venda/FrontDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+size = Vector3(1.24, 2.22, 0.08)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="Ceiling" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.17, 0)
+use_collision = true
+size = Vector3(6.2, 0.14, 5.3)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="GableFront" type="MeshInstance3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.76, -2.5)
+mesh = SubResource("PrismMesh_gable_6m")
+surface_material_override/0 = SubResource("StandardMaterial3D_masonry")
+
+[node name="GableBack" type="MeshInstance3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.76, 2.5)
+mesh = SubResource("PrismMesh_gable_6m")
+surface_material_override/0 = SubResource("StandardMaterial3D_masonry")
+
+[node name="RoofLeftSlope" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(0.920505, -0.390731, 0, 0.390731, 0.920505, 0, 0, 0, 1, -1.78, 3.74, -0.55)
+use_collision = true
+size = Vector3(4.0, 0.16, 7.2)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="RoofRightSlope" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(0.920505, 0.390731, 0, -0.390731, 0.920505, 0, 0, 0, 1, 1.78, 3.74, -0.55)
+use_collision = true
+size = Vector3(4.0, 0.16, 7.2)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="PorchDeck" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -3.15)
+size = Vector3(6.0, 0.03, 1.3)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchStep" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -3.95)
+size = Vector3(1.8, 0.06, 0.45)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchPostLeft" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.75, 1.55, -3.68)
+use_collision = true
+size = Vector3(0.16, 3.1, 0.16)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchPostRight" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 1.55, -3.68)
+use_collision = true
+size = Vector3(0.16, 3.1, 0.16)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchBeam" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.02, -3.68)
+size = Vector3(5.8, 0.14, 0.16)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameLeft" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 1.14, -2.52)
+size = Vector3(0.09, 2.32, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameRight" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 1.14, -2.52)
+size = Vector3(0.09, 2.32, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameTop" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.31, -2.52)
+size = Vector3(1.46, 0.1, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ShutterL1" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -2.45, 1.6, -2.68)
+size = Vector3(0.36, 0.96, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="ShutterL2" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -1.15, 1.6, -2.68)
+size = Vector3(0.36, 0.96, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="Counter" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0.85)
+use_collision = true
+size = Vector3(3.4, 0.96, 0.8)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="ShelfBack" type="CSGBox3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 2.15)
+use_collision = true
+size = Vector3(3.8, 2.1, 0.45)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="CachacaItem" type="StaticBody3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 0.96, 0.82)
+script = ExtResource("8_collectible")
+item_id = "Cachaça"
+display_name = "Garrafa de Cachaça"
+action_verb = "Pegar"
+thought_on_collect = "Garrafa de cachaça da roça... Pode acalmar o Curupira se eu achar o Vulto na mata."
+thought_duration = 5.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Venda/CachacaItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="BottleMesh" type="MeshInstance3D" parent="Village/House_Venda/CachacaItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+mesh = SubResource("CylinderMesh_bottle")
+surface_material_override/0 = SubResource("StandardMaterial3D_bottle")
+
+[node name="BatteriesItem" type="StaticBody3D" parent="Village/House_Venda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 0.96, 0.8)
+script = ExtResource("8_collectible")
+item_id = "Pilhas"
+display_name = "Pilhas Extras"
+action_verb = "Pegar"
+thought_on_collect = "Duas pilhas boas! Já recarreguei a lanterna."
+battery_restore_amount = 65.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Venda/BatteriesItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="BatteryMesh1" type="MeshInstance3D" parent="Village/House_Venda/BatteriesItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 0.05, 0)
+mesh = SubResource("CylinderMesh_battery")
+surface_material_override/0 = SubResource("StandardMaterial3D_battery")
+
+[node name="BatteryMesh2" type="MeshInstance3D" parent="Village/House_Venda/BatteriesItem"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, 0.05, 0.02)
+mesh = SubResource("CylinderMesh_battery")
+surface_material_override/0 = SubResource("StandardMaterial3D_battery")
+
+[node name="House_Fisherman" type="Node3D" parent="Village"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.5, 0, -18.5)
+
+[node name="Floor" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+size = Vector3(5.6, 0.024, 4.8)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="WallBack" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.4)
+use_collision = true
+size = Vector3(5.6, 3, 0.22)
+material = SubResource("StandardMaterial3D_masonry_ochre")
+
+[node name="WallLeft" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 1.5, 0)
+use_collision = true
+size = Vector3(0.22, 3, 4.8)
+material = SubResource("StandardMaterial3D_masonry_ochre")
+
+[node name="WallRight" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 1.5, 0)
+use_collision = true
+size = Vector3(0.22, 3, 4.8)
+material = SubResource("StandardMaterial3D_masonry_ochre")
+
+[node name="WallFrontLeft" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.725, 1.5, -2.4)
+use_collision = true
+size = Vector3(2.15, 3, 0.22)
+material = SubResource("StandardMaterial3D_masonry_ochre")
+
+[node name="WallFrontRight" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.725, 1.5, -2.4)
+use_collision = true
+size = Vector3(2.15, 3, 0.22)
+material = SubResource("StandardMaterial3D_masonry_ochre")
+
+[node name="WallFrontHeader" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.625, -2.4)
+use_collision = true
+size = Vector3(1.3, 0.75, 0.22)
+material = SubResource("StandardMaterial3D_masonry_ochre")
+
+[node name="WindowLeft" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.55, -2.53)
+size = Vector3(0.95, 0.9, 0.06)
+material = SubResource("StandardMaterial3D_window_dark")
+
+[node name="FrontDoor" type="StaticBody3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0, -2.4)
+script = ExtResource("7_door")
+open_angle_deg = -88.0
+door_label = "porta da Casa do Pescador"
+first_open_thought = "A casa do pescador, bem perto do igarapé... tem um papel em cima da mesa."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Fisherman/FrontDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+shape = SubResource("BoxShape3D_door_panel")
+
+[node name="DoorMesh" type="CSGBox3D" parent="Village/House_Fisherman/FrontDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+size = Vector3(1.24, 2.22, 0.08)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="Ceiling" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.07, 0)
+use_collision = true
+size = Vector3(5.8, 0.14, 5.1)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="GableFront" type="MeshInstance3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, -2.4)
+mesh = SubResource("PrismMesh_gable_56m")
+surface_material_override/0 = SubResource("StandardMaterial3D_masonry_ochre")
+
+[node name="GableBack" type="MeshInstance3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.65, 2.4)
+mesh = SubResource("PrismMesh_gable_56m")
+surface_material_override/0 = SubResource("StandardMaterial3D_masonry_ochre")
+
+[node name="RoofLeftSlope" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(0.920505, -0.390731, 0, 0.390731, 0.920505, 0, 0, 0, 1, -1.68, 3.62, -0.5)
+use_collision = true
+size = Vector3(3.8, 0.16, 6.8)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="RoofRightSlope" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(0.920505, 0.390731, 0, -0.390731, 0.920505, 0, 0, 0, 1, 1.68, 3.62, -0.5)
+use_collision = true
+size = Vector3(3.8, 0.16, 6.8)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="PorchDeck" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -3.05)
+size = Vector3(5.6, 0.03, 1.25)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchStep" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, -3.85)
+size = Vector3(1.6, 0.06, 0.45)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchPostLeft" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.5, -3.55)
+use_collision = true
+size = Vector3(0.15, 3, 0.15)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchPostRight" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.5, -3.55)
+use_collision = true
+size = Vector3(0.15, 3, 0.15)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchBeam" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.92, -3.55)
+size = Vector3(5.5, 0.14, 0.15)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameLeft" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 1.14, -2.42)
+size = Vector3(0.09, 2.32, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameRight" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 1.14, -2.42)
+size = Vector3(0.09, 2.32, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="DoorFrameTop" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.31, -2.42)
+size = Vector3(1.46, 0.1, 0.28)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ShutterL1" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -2.25, 1.55, -2.58)
+size = Vector3(0.34, 0.92, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="ShutterL2" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -1.05, 1.55, -2.58)
+size = Vector3(0.34, 0.92, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="FishermanTable" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.42, 1.3)
+use_collision = true
+size = Vector3(1.6, 0.84, 0.9)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="Crate" type="CSGBox3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.35, 1.45)
+use_collision = true
+size = Vector3(0.8, 0.7, 0.8)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="DiaryPage2" type="StaticBody3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.85, 1.25)
+script = ExtResource("8_collectible")
+item_id = "Diario_2"
+display_name = "Página 2 do Diário"
+action_verb = "Ler"
+thought_on_collect = "O Boto no igarapé e a Visagem de olhos vermelhos na trilha... A vó seguiu pra mata profunda."
+thought_duration = 6.0
+remove_after_collect = false
+diary_title = "Diário da Avó — Página 2 (O Pacto na Floresta)"
+diary_content = "Eu não devia ter respondido ao assobio naquela noite de inverno...\n\nAceitei o fumo da Matinta no meio da floresta pra salvar São Miguel do Baixo da seca e da febre, mas o preço de um pacto na mata nunca é pequeno.\nO pescador viu o Boto agitando o igarapé e a Visagem bloqueando a trilha. Caio, procura a última página na casa das marcas de unha — lá deixei o único jeito de desfazer o que eu fiz."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Fisherman/DiaryPage2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="PaperMesh" type="CSGBox3D" parent="Village/House_Fisherman/DiaryPage2"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 0, 0.02, 0)
+size = Vector3(0.32, 0.02, 0.25)
+material = SubResource("StandardMaterial3D_paper")
+
+[node name="TobaccoItem2" type="StaticBody3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.7, 1.45)
+script = ExtResource("8_collectible")
+item_id = "Fumo"
+display_name = "Maço de Fumo"
+action_verb = "Pegar"
+thought_on_collect = "Outro maço de fumo! Bom ter reserva se a Matinta aparecer na trilha."
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Fisherman/TobaccoItem2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="TobaccoMesh" type="CSGBox3D" parent="Village/House_Fisherman/TobaccoItem2"]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 0, 0.06, 0)
+size = Vector3(0.24, 0.11, 0.15)
+material = SubResource("StandardMaterial3D_tobacco")
+
+[node name="BatteriesItem2" type="StaticBody3D" parent="Village/House_Fisherman"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.85, 1.25)
+script = ExtResource("8_collectible")
+item_id = "Pilhas"
+display_name = "Pilhas de Lanterna"
+action_verb = "Pegar"
+thought_on_collect = "Mais pilhas extras! A lanterna tá carregada pra atravessar a mata."
+battery_restore_amount = 65.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Fisherman/BatteriesItem2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("BoxShape3D_small_item")
+
+[node name="BatteryMesh1" type="MeshInstance3D" parent="Village/House_Fisherman/BatteriesItem2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0.05, 0)
+mesh = SubResource("CylinderMesh_battery")
+surface_material_override/0 = SubResource("StandardMaterial3D_battery")
+
+[node name="BatteryMesh2" type="MeshInstance3D" parent="Village/House_Fisherman/BatteriesItem2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, 0.05, 0.02)
+mesh = SubResource("CylinderMesh_battery")
+surface_material_override/0 = SubResource("StandardMaterial3D_battery")
+
+[node name="House_Locked_01" type="Node3D" parent="Village"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.5, 0, -15)
+
+[node name="Body" type="CSGBox3D" parent="Village/House_Locked_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
+use_collision = true
+size = Vector3(5.2, 2.9, 4.6)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="GableFront" type="MeshInstance3D" parent="Village/House_Locked_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, -2.3)
+mesh = SubResource("PrismMesh_gable_52m")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="GableBack" type="MeshInstance3D" parent="Village/House_Locked_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 2.3)
+mesh = SubResource("PrismMesh_gable_52m")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="RoofLeftSlope" type="CSGBox3D" parent="Village/House_Locked_01"]
+transform = Transform3D(0.920505, -0.390731, 0, 0.390731, 0.920505, 0, 0, 0, 1, -1.55, 3.42, -0.45)
+use_collision = true
+size = Vector3(3.6, 0.16, 6.4)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="RoofRightSlope" type="CSGBox3D" parent="Village/House_Locked_01"]
+transform = Transform3D(0.920505, 0.390731, 0, -0.390731, 0.920505, 0, 0, 0, 1, 1.55, 3.42, -0.45)
+use_collision = true
+size = Vector3(3.6, 0.16, 6.4)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="PorchDeck" type="CSGBox3D" parent="Village/House_Locked_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -2.9)
+size = Vector3(5.2, 0.03, 1.15)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchPostLeft" type="CSGBox3D" parent="Village/House_Locked_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 1.45, -3.38)
+use_collision = true
+size = Vector3(0.14, 2.9, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchPostRight" type="CSGBox3D" parent="Village/House_Locked_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.45, -3.38)
+use_collision = true
+size = Vector3(0.14, 2.9, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ShutterL1" type="CSGBox3D" parent="Village/House_Locked_01"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -2.02, 1.5, -2.38)
+size = Vector3(0.32, 0.92, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="ShutterL2" type="CSGBox3D" parent="Village/House_Locked_01"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -0.88, 1.5, -2.38)
+size = Vector3(0.32, 0.92, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="Window" type="CSGBox3D" parent="Village/House_Locked_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 1.5, -2.33)
+size = Vector3(0.9, 0.9, 0.06)
+material = SubResource("StandardMaterial3D_window_dark")
+
+[node name="LockedDoor" type="StaticBody3D" parent="Village/House_Locked_01"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0, -2.35)
+script = ExtResource("7_door")
+is_locked = true
+door_label = "porta"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Locked_01/LockedDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+shape = SubResource("BoxShape3D_door_panel")
+
+[node name="DoorMesh" type="CSGBox3D" parent="Village/House_Locked_01/LockedDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+size = Vector3(1.24, 2.22, 0.08)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="House_Locked_02" type="Node3D" parent="Village"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -9.5, 0, -26.5)
+
+[node name="Body" type="CSGBox3D" parent="Village/House_Locked_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+use_collision = true
+size = Vector3(5, 2.8, 4.4)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="GableFront" type="MeshInstance3D" parent="Village/House_Locked_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.35, -2.2)
+mesh = SubResource("PrismMesh_gable_52m")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="GableBack" type="MeshInstance3D" parent="Village/House_Locked_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.35, 2.2)
+mesh = SubResource("PrismMesh_gable_52m")
+surface_material_override/0 = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="RoofLeftSlope" type="CSGBox3D" parent="Village/House_Locked_02"]
+transform = Transform3D(0.920505, -0.390731, 0, 0.390731, 0.920505, 0, 0, 0, 1, -1.5, 3.32, -0.4)
+use_collision = true
+size = Vector3(3.5, 0.16, 6.2)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="RoofRightSlope" type="CSGBox3D" parent="Village/House_Locked_02"]
+transform = Transform3D(0.920505, 0.390731, 0, -0.390731, 0.920505, 0, 0, 0, 1, 1.5, 3.32, -0.4)
+use_collision = true
+size = Vector3(3.5, 0.16, 6.2)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="PorchDeck" type="CSGBox3D" parent="Village/House_Locked_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -2.75)
+size = Vector3(5.0, 0.03, 1.1)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchPostLeft" type="CSGBox3D" parent="Village/House_Locked_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 1.4, -3.2)
+use_collision = true
+size = Vector3(0.14, 2.8, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchPostRight" type="CSGBox3D" parent="Village/House_Locked_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.4, -3.2)
+use_collision = true
+size = Vector3(0.14, 2.8, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ShutterR1" type="CSGBox3D" parent="Village/House_Locked_02"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 0.72, 1.45, -2.28)
+size = Vector3(0.3, 0.88, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="ShutterR2" type="CSGBox3D" parent="Village/House_Locked_02"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 1.78, 1.45, -2.28)
+size = Vector3(0.3, 0.88, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="Window" type="CSGBox3D" parent="Village/House_Locked_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 1.45, -2.23)
+size = Vector3(0.85, 0.85, 0.06)
+material = SubResource("StandardMaterial3D_window_dark")
+
+[node name="LockedDoor" type="StaticBody3D" parent="Village/House_Locked_02"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0, -2.25)
+script = ExtResource("7_door")
+is_locked = true
+door_label = "porta"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Locked_02/LockedDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+shape = SubResource("BoxShape3D_door_panel")
+
+[node name="DoorMesh" type="CSGBox3D" parent="Village/House_Locked_02/LockedDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+size = Vector3(1.24, 2.22, 0.08)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="House_Locked_03" type="Node3D" parent="Village"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10, 0, -30)
+
+[node name="Body" type="CSGBox3D" parent="Village/House_Locked_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+use_collision = true
+size = Vector3(5.4, 3, 4.6)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="GableFront" type="MeshInstance3D" parent="Village/House_Locked_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, -2.3)
+mesh = SubResource("PrismMesh_gable_56m")
+surface_material_override/0 = SubResource("StandardMaterial3D_masonry")
+
+[node name="GableBack" type="MeshInstance3D" parent="Village/House_Locked_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 2.3)
+mesh = SubResource("PrismMesh_gable_56m")
+surface_material_override/0 = SubResource("StandardMaterial3D_masonry")
+
+[node name="RoofLeftSlope" type="CSGBox3D" parent="Village/House_Locked_03"]
+transform = Transform3D(0.920505, -0.390731, 0, 0.390731, 0.920505, 0, 0, 0, 1, -1.62, 3.52, -0.45)
+use_collision = true
+size = Vector3(3.7, 0.16, 6.4)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="RoofRightSlope" type="CSGBox3D" parent="Village/House_Locked_03"]
+transform = Transform3D(0.920505, 0.390731, 0, -0.390731, 0.920505, 0, 0, 0, 1, 1.62, 3.52, -0.45)
+use_collision = true
+size = Vector3(3.7, 0.16, 6.4)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="PorchDeck" type="CSGBox3D" parent="Village/House_Locked_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, -2.9)
+size = Vector3(5.4, 0.03, 1.15)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="PorchPostLeft" type="CSGBox3D" parent="Village/House_Locked_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.5, -3.38)
+use_collision = true
+size = Vector3(0.14, 3, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PorchPostRight" type="CSGBox3D" parent="Village/House_Locked_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1.5, -3.38)
+use_collision = true
+size = Vector3(0.14, 3, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ShutterL1" type="CSGBox3D" parent="Village/House_Locked_03"]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -1.94, 1.5, -2.38)
+size = Vector3(0.32, 0.92, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="ShutterL2" type="CSGBox3D" parent="Village/House_Locked_03"]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -0.76, 1.5, -2.38)
+size = Vector3(0.32, 0.92, 0.05)
+material = SubResource("StandardMaterial3D_shutter")
+
+[node name="Window" type="CSGBox3D" parent="Village/House_Locked_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.5, -2.33)
+size = Vector3(0.95, 0.9, 0.06)
+material = SubResource("StandardMaterial3D_window_dark")
+
+[node name="LockedDoor" type="StaticBody3D" parent="Village/House_Locked_03"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, -2.35)
+script = ExtResource("7_door")
+is_locked = true
+door_label = "porta"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Village/House_Locked_03/LockedDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+shape = SubResource("BoxShape3D_door_panel")
+
+[node name="DoorMesh" type="CSGBox3D" parent="Village/House_Locked_03/LockedDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+size = Vector3(1.24, 2.22, 0.08)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="Forest" type="Node3D" parent="."]
+script = ExtResource("3_forest")
+
+[node name="VillageDetails" type="Node3D" parent="."]
+script = ExtResource("15_village_details")
+
+[node name="CapelaAbandonada" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 0, -79)
+
+[node name="ChapelFloor" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+size = Vector3(8, 0.03, 10.5)
+material = SubResource("StandardMaterial3D_floor_wood")
+
+[node name="WallBack" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -5.25)
+use_collision = true
+size = Vector3(8, 4.5, 0.28)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallLeft" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 2.25, 0)
+use_collision = true
+size = Vector3(0.28, 4.5, 10.5)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallRight" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 2.25, 0)
+use_collision = true
+size = Vector3(0.28, 4.5, 10.5)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallFrontLeft" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.325, 2.25, 5.25)
+use_collision = true
+size = Vector3(3.35, 4.5, 0.28)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallFrontRight" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.325, 2.25, 5.25)
+use_collision = true
+size = Vector3(3.35, 4.5, 0.28)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="WallFrontHeader" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.375, 5.25)
+use_collision = true
+size = Vector3(1.3, 2.25, 0.28)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="FrontPediment" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.15, 5.25)
+size = Vector3(3.4, 1.4, 0.3)
+material = SubResource("StandardMaterial3D_masonry")
+
+[node name="RoofCrossVert" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.4, 5.25)
+size = Vector3(0.14, 1.35, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="RoofCrossHoriz" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.65, 5.25)
+size = Vector3(0.85, 0.14, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="RoofLeftSlope" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0, 1, -2.2, 5.15, 0)
+use_collision = true
+size = Vector3(5.2, 0.22, 11.4)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="RoofRightSlope" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0, 0, 1, 2.2, 5.15, 0)
+use_collision = true
+size = Vector3(5.2, 0.22, 11.4)
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="ChapelDoor" type="StaticBody3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0, 5.25)
+script = ExtResource("7_door")
+requires_chapel_unlock = true
+open_angle_deg = 88.0
+door_label = "porta da Capela Abandonada"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CapelaAbandonada/ChapelDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+shape = SubResource("BoxShape3D_door_panel")
+
+[node name="DoorMesh" type="CSGBox3D" parent="CapelaAbandonada/ChapelDoor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.11, 0)
+size = Vector3(1.24, 2.22, 0.1)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PewLeft1" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0.42, 2.1)
+use_collision = true
+size = Vector3(2.2, 0.52, 0.6)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PewLeft2Broken" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(0.939693, 0.241845, 0.241845, -0.258819, 0.965926, 0, -0.233604, -0.062594, 0.970314, -2.0, 0.32, 0.1)
+use_collision = true
+size = Vector3(2.1, 0.48, 0.58)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PewRight1" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 2.1, 0.42, 2.2)
+use_collision = true
+size = Vector3(2.2, 0.52, 0.6)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="PewRight2Broken" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 2.2, 0.34, 0.2)
+use_collision = true
+size = Vector3(2.1, 0.48, 0.58)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="WallCrossVert" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -5.05)
+size = Vector3(0.22, 2.3, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="WallCrossHoriz" type="CSGBox3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.25, -5.05)
+size = Vector3(1.45, 0.22, 0.14)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="ChapelAltar" type="StaticBody3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.5)
+script = ExtResource("14_altar")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CapelaAbandonada/ChapelAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_altar")
+
+[node name="AltarBase" type="CSGBox3D" parent="CapelaAbandonada/ChapelAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+size = Vector3(2.2, 1, 0.95)
+material = SubResource("StandardMaterial3D_wood_dark")
+
+[node name="AltarTop" type="CSGBox3D" parent="CapelaAbandonada/ChapelAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.04, 0)
+size = Vector3(2.45, 0.1, 1.1)
+material = SubResource("StandardMaterial3D_wood_wall")
+
+[node name="Candle1" type="MeshInstance3D" parent="CapelaAbandonada/ChapelAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 1.2, -0.15)
+mesh = SubResource("CylinderMesh_candle")
+surface_material_override/0 = SubResource("StandardMaterial3D_candle")
+
+[node name="Candle2" type="MeshInstance3D" parent="CapelaAbandonada/ChapelAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 1.18, 0.12)
+mesh = SubResource("CylinderMesh_candle")
+surface_material_override/0 = SubResource("StandardMaterial3D_candle")
+
+[node name="Candle3" type="MeshInstance3D" parent="CapelaAbandonada/ChapelAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 1.2, -0.12)
+mesh = SubResource("CylinderMesh_candle")
+surface_material_override/0 = SubResource("StandardMaterial3D_candle")
+
+[node name="Candle4" type="MeshInstance3D" parent="CapelaAbandonada/ChapelAltar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 1.17, 0.18)
+mesh = SubResource("CylinderMesh_candle")
+surface_material_override/0 = SubResource("StandardMaterial3D_candle")
+
+[node name="EndingMatinta" parent="CapelaAbandonada" instance=ExtResource("10_matinta")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.05, -2.1)
+visible = false
+
+[node name="EndingRedLight" type="OmniLight3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -2.5)
+light_color = Color(0.95, 0.12, 0.08, 1)
+light_energy = 0.0
+omni_range = 10.0
+
+[node name="ChapelDoorSeepGlow" type="OmniLight3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 5.52)
+light_color = Color(0.95, 0.26, 0.1, 1)
+light_energy = 0.9
+light_volumetric_fog_energy = 1.65
+shadow_enabled = false
+omni_range = 9.0
+omni_attenuation = 1.3
+
+[node name="ChapelDoorCrackGlow" type="MeshInstance3D" parent="CapelaAbandonada"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 5.31)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_chapel_crack")
+surface_material_override/0 = SubResource("StandardMaterial3D_chapel_crack")
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("13_gamemanager")
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="Matinta" parent="Enemies" instance=ExtResource("10_matinta")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.05, -32)
+
+[node name="Vulto" parent="Enemies" instance=ExtResource("11_vulto")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.05, -44)
+
+[node name="Assombracao" parent="Enemies" instance=ExtResource("12_assombracao")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0.05, -52)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 12.8)
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]

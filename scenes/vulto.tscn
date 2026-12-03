@@ -1,0 +1,282 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/vulto.gd" id="1_vulto"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.45
+height = 2.05
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_detect"]
+radius = 15.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Charcoal"]
+albedo_color = Color(0.0353, 0.0353, 0.0431, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_BranchRoot"]
+albedo_color = Color(0.055, 0.048, 0.045, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="Mat_VoidFace"]
+shading_mode = 0
+albedo_color = Color(0.005, 0.005, 0.008, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ClawDark"]
+albedo_color = Color(0.025, 0.025, 0.03, 1)
+roughness = 0.72
+
+[sub_resource type="CylinderMesh" id="Mesh_LegSegment"]
+top_radius = 0.068
+bottom_radius = 0.045
+height = 0.82
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="Mesh_BackFoot"]
+size = Vector3(0.11, 0.06, 0.24)
+
+[sub_resource type="CapsuleMesh" id="Mesh_Torso"]
+radius = 0.21
+height = 1.02
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_LowerShroud"]
+top_radius = 0.2
+bottom_radius = 0.4
+height = 0.76
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Mesh_RootTendril"]
+top_radius = 0.006
+bottom_radius = 0.042
+height = 0.68
+radial_segments = 6
+
+[sub_resource type="PrismMesh" id="Mesh_SmokeStrip"]
+size = Vector3(0.14, 0.74, 0.04)
+
+[sub_resource type="CylinderMesh" id="Mesh_HoodCone"]
+top_radius = 0.012
+bottom_radius = 0.24
+height = 0.56
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Mesh_HoodRim"]
+top_radius = 0.2
+bottom_radius = 0.22
+height = 0.3
+radial_segments = 10
+
+[sub_resource type="SphereMesh" id="Mesh_VoidHead"]
+radius = 0.145
+height = 0.31
+radial_segments = 10
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_ArmUpper"]
+top_radius = 0.055
+bottom_radius = 0.038
+height = 0.62
+radial_segments = 7
+
+[sub_resource type="CylinderMesh" id="Mesh_ArmLower"]
+top_radius = 0.038
+bottom_radius = 0.026
+height = 0.68
+radial_segments = 7
+
+[sub_resource type="CylinderMesh" id="Mesh_LongClaw"]
+top_radius = 0.003
+bottom_radius = 0.015
+height = 0.24
+radial_segments = 6
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vulto_smoke"]
+emission_shape = 1
+emission_sphere_radius = 0.42
+direction = Vector3(0, 1, 0)
+spread = 50.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.75
+gravity = Vector3(0, 0.15, 0)
+scale_min = 0.45
+scale_max = 1.15
+
+[sub_resource type="StandardMaterial3D" id="Mat_ShadowPuff"]
+transparency = 1
+albedo_color = Color(0.05, 0.055, 0.065, 0.52)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="Mesh_ShadowPuff"]
+material = SubResource("Mat_ShadowPuff")
+radius = 0.22
+height = 0.44
+radial_segments = 6
+rings = 4
+
+[node name="Vulto" type="CharacterBody3D"]
+script = ExtResource("1_vulto")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="DetectionArea" type="Area3D" parent="."]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+shape = SubResource("SphereShape3D_detect")
+
+[node name="ModelRoot" type="Node3D" parent="."]
+
+[node name="LeftLegPivot" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.84, 0.04)
+
+[node name="LegMesh" type="MeshInstance3D" parent="ModelRoot/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("Mesh_LegSegment")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="FootReversed" type="MeshInstance3D" parent="ModelRoot/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0.09)
+mesh = SubResource("Mesh_BackFoot")
+surface_material_override/0 = SubResource("Mat_BranchRoot")
+
+[node name="RightLegPivot" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.84, 0.04)
+
+[node name="LegMesh" type="MeshInstance3D" parent="ModelRoot/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("Mesh_LegSegment")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="FootReversed" type="MeshInstance3D" parent="ModelRoot/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0.09)
+mesh = SubResource("Mesh_BackFoot")
+surface_material_override/0 = SubResource("Mat_BranchRoot")
+
+[node name="TorsoPivot" type="Node3D" parent="ModelRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0.04)
+
+[node name="LowerShroud" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.984808, -0.173648, 0, 0.173648, 0.984808, 0, -0.22, 0.06)
+mesh = SubResource("Mesh_LowerShroud")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="TorsoMesh" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0.42, -0.1)
+mesh = SubResource("Mesh_Torso")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="ShoulderBranchL1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.766044, -0.642788, 0, 0.642788, 0.766044, 0, 0, 0, 1, -0.34, 0.9, 0.02)
+mesh = SubResource("Mesh_RootTendril")
+surface_material_override/0 = SubResource("Mat_BranchRoot")
+
+[node name="ShoulderBranchL2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.5, -0.866025, 0, 0.866025, 0.5, 0, 0, 0, 1, -0.42, 0.76, 0.14)
+mesh = SubResource("Mesh_SmokeStrip")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="ShoulderBranchR1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.766044, 0.642788, 0, -0.642788, 0.766044, 0, 0, 0, 1, 0.34, 0.9, 0.02)
+mesh = SubResource("Mesh_RootTendril")
+surface_material_override/0 = SubResource("Mat_BranchRoot")
+
+[node name="ShoulderBranchR2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(0.5, 0.866025, 0, -0.866025, 0.5, 0, 0, 0, 1, 0.42, 0.76, 0.14)
+mesh = SubResource("Mesh_SmokeStrip")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="BackTendril1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, -0.1, 0.88, 0.24)
+mesh = SubResource("Mesh_RootTendril")
+surface_material_override/0 = SubResource("Mat_BranchRoot")
+
+[node name="BackTendril2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, -0.573576, 0, 0.573576, 0.819152, 0.14, 0.82, 0.26)
+mesh = SubResource("Mesh_SmokeStrip")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="HeadPivot" type="Node3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -0.24)
+
+[node name="HoodRim" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 0, 0.08, -0.02)
+mesh = SubResource("Mesh_HoodRim")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="HoodCone" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, 0, 0.22, 0.2)
+mesh = SubResource("Mesh_HoodCone")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="VoidInterior" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/HeadPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, -0.04)
+mesh = SubResource("Mesh_VoidHead")
+surface_material_override/0 = SubResource("Mat_VoidFace")
+
+[node name="LeftArmPivot" type="Node3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.28, 0.76, -0.1)
+
+[node name="UpperArm" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftArmPivot"]
+transform = Transform3D(0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0, 1, -0.08, -0.28, -0.04)
+mesh = SubResource("Mesh_ArmUpper")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="LowerArm" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, -0.16, -0.82, -0.18)
+mesh = SubResource("Mesh_ArmLower")
+surface_material_override/0 = SubResource("Mat_BranchRoot")
+
+[node name="Claw1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.766044, 0.642788, 0, -0.642788, -0.766044, -0.2, -1.18, -0.35)
+mesh = SubResource("Mesh_LongClaw")
+surface_material_override/0 = SubResource("Mat_ClawDark")
+
+[node name="Claw2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.766044, 0.642788, 0, -0.642788, -0.766044, -0.15, -1.2, -0.37)
+mesh = SubResource("Mesh_LongClaw")
+surface_material_override/0 = SubResource("Mat_ClawDark")
+
+[node name="Claw3" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.766044, 0.642788, 0, -0.642788, -0.766044, -0.1, -1.18, -0.35)
+mesh = SubResource("Mesh_LongClaw")
+surface_material_override/0 = SubResource("Mat_ClawDark")
+
+[node name="RightArmPivot" type="Node3D" parent="ModelRoot/TorsoPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.76, -0.1)
+
+[node name="UpperArm" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightArmPivot"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0, 0, 1, 0.08, -0.28, -0.04)
+mesh = SubResource("Mesh_ArmUpper")
+surface_material_override/0 = SubResource("Mat_Charcoal")
+
+[node name="LowerArm" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.906308, 0.422618, 0, -0.422618, 0.906308, 0.16, -0.82, -0.18)
+mesh = SubResource("Mesh_ArmLower")
+surface_material_override/0 = SubResource("Mat_BranchRoot")
+
+[node name="Claw1" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.766044, 0.642788, 0, -0.642788, -0.766044, 0.2, -1.18, -0.35)
+mesh = SubResource("Mesh_LongClaw")
+surface_material_override/0 = SubResource("Mat_ClawDark")
+
+[node name="Claw2" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.766044, 0.642788, 0, -0.642788, -0.766044, 0.15, -1.2, -0.37)
+mesh = SubResource("Mesh_LongClaw")
+surface_material_override/0 = SubResource("Mat_ClawDark")
+
+[node name="Claw3" type="MeshInstance3D" parent="ModelRoot/TorsoPivot/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, -0.766044, 0.642788, 0, -0.642788, -0.766044, 0.1, -1.18, -0.35)
+mesh = SubResource("Mesh_LongClaw")
+surface_material_override/0 = SubResource("Mat_ClawDark")
+
+[node name="ShadowSmoke" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+amount = 28
+lifetime = 2.0
+preprocess = 2.0
+visibility_aabb = AABB(-3, -2, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_vulto_smoke")
+draw_pass_1 = SubResource("Mesh_ShadowPuff")

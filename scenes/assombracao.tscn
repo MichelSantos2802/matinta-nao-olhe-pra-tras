@@ -1,0 +1,198 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/assombracao.gd" id="1_assombracao"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.42
+height = 2.05
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_detect"]
+radius = 24.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_ShadowCore"]
+albedo_color = Color(0.018, 0.018, 0.024, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="Mat_ShadowMist"]
+transparency = 1
+albedo_color = Color(0.028, 0.03, 0.04, 0.84)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_RedEyes"]
+albedo_color = Color(1, 0.08, 0.08, 1)
+emission_enabled = true
+emission = Color(1, 0.05, 0.05, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="CylinderMesh" id="Mesh_FloatingBase"]
+top_radius = 0.22
+bottom_radius = 0.56
+height = 0.96
+radial_segments = 12
+
+[sub_resource type="PrismMesh" id="Mesh_BaseTatter"]
+size = Vector3(0.24, 0.68, 0.07)
+
+[sub_resource type="CapsuleMesh" id="Mesh_SpectralTorso"]
+radius = 0.24
+height = 0.96
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_SpectralArm"]
+top_radius = 0.075
+bottom_radius = 0.035
+height = 0.78
+radial_segments = 8
+
+[sub_resource type="SphereMesh" id="Mesh_HeadCore"]
+radius = 0.19
+height = 0.42
+radial_segments = 12
+rings = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_ShadowFlame"]
+top_radius = 0.006
+bottom_radius = 0.075
+height = 0.42
+radial_segments = 7
+
+[sub_resource type="SphereMesh" id="Mesh_RedEye"]
+radius = 0.036
+height = 0.072
+radial_segments = 8
+rings = 6
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aura"]
+emission_shape = 1
+emission_sphere_radius = 0.48
+direction = Vector3(0, 1, 0)
+spread = 38.0
+initial_velocity_min = 0.35
+initial_velocity_max = 0.95
+gravity = Vector3(0, 0.25, 0)
+scale_min = 0.4
+scale_max = 1.1
+
+[sub_resource type="StandardMaterial3D" id="Mat_AuraParticle"]
+transparency = 1
+albedo_color = Color(0.03, 0.03, 0.04, 0.58)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="Mesh_AuraPuff"]
+material = SubResource("Mat_AuraParticle")
+radius = 0.2
+height = 0.4
+radial_segments = 6
+rings = 4
+
+[node name="Assombracao" type="CharacterBody3D"]
+script = ExtResource("1_assombracao")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="DetectionArea" type="Area3D" parent="."]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+shape = SubResource("SphereShape3D_detect")
+
+[node name="ModelRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+
+[node name="SpectralBody" type="Node3D" parent="ModelRoot"]
+
+[node name="FloatingBase" type="MeshInstance3D" parent="ModelRoot/SpectralBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("Mesh_FloatingBase")
+surface_material_override/0 = SubResource("Mat_ShadowMist")
+
+[node name="BaseTatter1" type="MeshInstance3D" parent="ModelRoot/SpectralBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.44)
+mesh = SubResource("Mesh_BaseTatter")
+surface_material_override/0 = SubResource("Mat_ShadowCore")
+
+[node name="BaseTatter2" type="MeshInstance3D" parent="ModelRoot/SpectralBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.44)
+mesh = SubResource("Mesh_BaseTatter")
+surface_material_override/0 = SubResource("Mat_ShadowCore")
+
+[node name="BaseTatter3" type="MeshInstance3D" parent="ModelRoot/SpectralBody"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.44, 0.26, 0)
+mesh = SubResource("Mesh_BaseTatter")
+surface_material_override/0 = SubResource("Mat_ShadowCore")
+
+[node name="BaseTatter4" type="MeshInstance3D" parent="ModelRoot/SpectralBody"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.44, 0.26, 0)
+mesh = SubResource("Mesh_BaseTatter")
+surface_material_override/0 = SubResource("Mat_ShadowCore")
+
+[node name="SpectralTorso" type="MeshInstance3D" parent="ModelRoot/SpectralBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0)
+mesh = SubResource("Mesh_SpectralTorso")
+surface_material_override/0 = SubResource("Mat_ShadowCore")
+
+[node name="LeftArm" type="MeshInstance3D" parent="ModelRoot/SpectralBody"]
+transform = Transform3D(0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0, 0, 1, -0.34, 1.12, -0.05)
+mesh = SubResource("Mesh_SpectralArm")
+surface_material_override/0 = SubResource("Mat_ShadowMist")
+
+[node name="RightArm" type="MeshInstance3D" parent="ModelRoot/SpectralBody"]
+transform = Transform3D(0.939693, -0.34202, 0, 0.34202, 0.939693, 0, 0, 0, 1, 0.34, 1.12, -0.05)
+mesh = SubResource("Mesh_SpectralArm")
+surface_material_override/0 = SubResource("Mat_ShadowMist")
+
+[node name="HeadShadow" type="Node3D" parent="ModelRoot/SpectralBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, -0.02)
+
+[node name="HeadCore" type="MeshInstance3D" parent="ModelRoot/SpectralBody/HeadShadow"]
+mesh = SubResource("Mesh_HeadCore")
+surface_material_override/0 = SubResource("Mat_ShadowCore")
+
+[node name="ShadowFlameCenter" type="MeshInstance3D" parent="ModelRoot/SpectralBody/HeadShadow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0.02)
+mesh = SubResource("Mesh_ShadowFlame")
+surface_material_override/0 = SubResource("Mat_ShadowCore")
+
+[node name="ShadowFlameLeft" type="MeshInstance3D" parent="ModelRoot/SpectralBody/HeadShadow"]
+transform = Transform3D(0.906308, 0.422618, 0, -0.422618, 0.906308, 0, 0, 0, 1, -0.11, 0.24, 0.04)
+mesh = SubResource("Mesh_ShadowFlame")
+surface_material_override/0 = SubResource("Mat_ShadowMist")
+
+[node name="ShadowFlameRight" type="MeshInstance3D" parent="ModelRoot/SpectralBody/HeadShadow"]
+transform = Transform3D(0.906308, -0.422618, 0, 0.422618, 0.906308, 0, 0, 0, 1, 0.11, 0.24, 0.04)
+mesh = SubResource("Mesh_ShadowFlame")
+surface_material_override/0 = SubResource("Mat_ShadowMist")
+
+[node name="ShadowFlameBack" type="MeshInstance3D" parent="ModelRoot/SpectralBody/HeadShadow"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 0, 0.24, 0.12)
+mesh = SubResource("Mesh_ShadowFlame")
+surface_material_override/0 = SubResource("Mat_ShadowMist")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="ModelRoot/SpectralBody/HeadShadow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.072, 0.02, -0.175)
+mesh = SubResource("Mesh_RedEye")
+surface_material_override/0 = SubResource("Mat_RedEyes")
+
+[node name="EyeRight" type="MeshInstance3D" parent="ModelRoot/SpectralBody/HeadShadow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, 0.02, -0.175)
+mesh = SubResource("Mesh_RedEye")
+surface_material_override/0 = SubResource("Mat_RedEyes")
+
+[node name="EyeRedLight" type="OmniLight3D" parent="ModelRoot/SpectralBody/HeadShadow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.28)
+light_color = Color(1, 0.06, 0.06, 1)
+light_energy = 0.65
+omni_range = 3.6
+omni_attenuation = 1.4
+
+[node name="SpectralAura" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+amount = 34
+lifetime = 1.9
+preprocess = 1.9
+visibility_aabb = AABB(-3, -2, -3, 6, 6, 6)
+process_material = SubResource("ParticleProcessMaterial_aura")
+draw_pass_1 = SubResource("Mesh_AuraPuff")
